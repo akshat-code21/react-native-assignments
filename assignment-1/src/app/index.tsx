@@ -1,4 +1,4 @@
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Colors } from '@/constants/theme';
@@ -8,44 +8,41 @@ export default function HomeScreen() {
     <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
       {/* Header */}
       <View style={styles.header}>
-        <View style={styles.headerRow}>
-          <View style={styles.headerText}>
+        <View style={styles.brandRow}>
+          <Image source={require('@/assets/icons/logo.png')} style={styles.logo} />
+          <View style={styles.brandText}>
             <Text style={styles.appName}>CampusStore</Text>
             <Text style={styles.tagline}>Ready for your next class</Text>
-          </View>
-          <View style={styles.badge}>
-            <Text style={styles.badgeIcon}>🎓</Text>
           </View>
         </View>
 
         <View style={styles.locationRow}>
-          <Text style={styles.locationIcon}>📍</Text>
+          <Image source={require('@/assets/icons/pin.png')} style={styles.locationIcon} />
           <Text style={styles.locationText}>Main Campus, Hostel Block B</Text>
+        </View>
+
+        <View style={styles.searchBox}>
+          <Image source={require('@/assets/icons/search.png')} style={styles.searchIcon} />
+          <TextInput
+            style={styles.searchInput}
+            placeholder="Search campus essentials"
+            placeholderTextColor={Colors.textMuted}
+            autoCorrect={false}
+            returnKeyType="search"
+            accessibilityLabel="Search campus essentials"
+          />
         </View>
       </View>
 
       <ScrollView
-        style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
         contentInsetAdjustmentBehavior="automatic"
         keyboardShouldPersistTaps="handled">
-        {/* Search */}
-        <View style={styles.searchBox}>
-          <Text style={styles.searchIcon}>🔍</Text>
-          <TextInput
-            style={styles.searchInput}
-            placeholder="Search notebooks, snacks, bottles..."
-            placeholderTextColor={Colors.textMuted}
-            accessibilityLabel="Search campus essentials"
-          />
-        </View>
-
         {/* Categories */}
-        <Text style={styles.sectionTitle}>Shop by Category</Text>
-        <Text style={styles.sectionIntro}>
-          From lecture notes to late-night snacks, find everything you need for campus life in one
-          place.
-        </Text>
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Shop by Category</Text>
+          <Text style={styles.sectionIntro}>Supplies for class, the library and your room.</Text>
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -54,86 +51,74 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: Colors.primary,
+    backgroundColor: Colors.background,
   },
 
   // Header
   header: {
-    paddingHorizontal: 20,
-    paddingTop: 12,
-    paddingBottom: 20,
+    paddingHorizontal: 16,
+    paddingTop: 8,
+    paddingBottom: 12,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: Colors.line,
   },
-  headerRow: {
+  brandRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
   },
-  headerText: {
+  logo: {
+    width: 44,
+    height: 44,
+    borderRadius: 10,
+    marginRight: 12,
+  },
+  brandText: {
     flex: 1,
   },
   appName: {
-    fontSize: 28,
-    fontWeight: '800',
-    color: Colors.textOnPrimary,
+    fontSize: 22,
+    lineHeight: 26,
+    fontWeight: '700',
+    letterSpacing: -0.4,
+    color: Colors.text,
   },
   tagline: {
-    fontSize: 15,
-    color: Colors.textOnPrimaryMuted,
-    marginTop: 2,
-  },
-  badge: {
-    width: 48,
-    height: 48,
-    borderRadius: 14,
-    backgroundColor: Colors.accent,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginLeft: 12,
-  },
-  badgeIcon: {
-    fontSize: 24,
+    fontSize: 14,
+    lineHeight: 19,
+    color: Colors.textMuted,
   },
   locationRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 14,
+    marginTop: 12,
   },
   locationIcon: {
-    fontSize: 15,
+    width: 18,
+    height: 18,
+    tintColor: Colors.text,
     marginRight: 6,
   },
   locationText: {
     flex: 1,
     fontSize: 14,
-    fontWeight: '600',
-    color: Colors.textOnPrimary,
-  },
-
-  // Scrollable body
-  scrollView: {
-    flex: 1,
-    backgroundColor: Colors.background,
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-  },
-  scrollContent: {
-    padding: 20,
-    paddingBottom: 32,
+    fontWeight: '500',
+    color: Colors.text,
   },
 
   // Search
   searchBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    height: 52,
-    paddingHorizontal: 14,
-    backgroundColor: Colors.surface,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 26,
+    height: 48,
+    paddingLeft: 14,
+    marginTop: 12,
+    borderRadius: 12,
+    backgroundColor: Colors.fill,
   },
   searchIcon: {
-    fontSize: 16,
+    width: 20,
+    height: 20,
+    tintColor: Colors.text,
     marginRight: 10,
   },
   searchInput: {
@@ -143,17 +128,25 @@ const styles = StyleSheet.create({
     paddingVertical: 0,
   },
 
-  // Categories
+  // Sections
+  scrollContent: {
+    paddingTop: 20,
+    paddingBottom: 32,
+  },
+  section: {
+    paddingHorizontal: 16,
+  },
   sectionTitle: {
-    fontSize: 22,
+    fontSize: 20,
+    lineHeight: 26,
     fontWeight: '700',
+    letterSpacing: -0.3,
     color: Colors.text,
-    marginTop: 24,
   },
   sectionIntro: {
-    fontSize: 15,
-    lineHeight: 22,
+    fontSize: 14,
+    lineHeight: 20,
     color: Colors.textMuted,
-    marginTop: 6,
+    marginTop: 2,
   },
 });

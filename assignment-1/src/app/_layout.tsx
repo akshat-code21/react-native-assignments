@@ -5,7 +5,7 @@ import AppTabs from '@/components/app-tabs';
 export default function RootLayout() {
   return (
     <>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <AppTabs />
     </>
   );

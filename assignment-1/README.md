@@ -24,3 +24,4 @@ npm run lint
 - Search `TextInput` with a placeholder (uncontrolled in this milestone).
 - `ScrollView` with the "Shop by Category" title and an introduction.
 - `SafeAreaView`, `StyleSheet.create`, and all text inside `Text`.
+- White and neutral design with one accent colour, line icons and a custom app icon.
