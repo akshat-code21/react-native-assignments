@@ -118,7 +118,7 @@ Captured from the browser preview at phone size.
 |---|---|---|
 | ![Empty](docs/screenshots/a5-empty.png) | ![Invalid](docs/screenshots/a5-invalid.png) | ![Explore](docs/screenshots/a5-explore.png) |
 
-Screenshots of every milestone are in `docs/screenshots`. A1 to A4 show the earlier design.
+Screenshots of every milestone are in `docs/screenshots`.
 
 ## Change summary
 
