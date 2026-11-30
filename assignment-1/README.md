@@ -24,3 +24,11 @@ npm run lint
 - Search `TextInput` with a placeholder (uncontrolled in this milestone).
 - `ScrollView` with the "Shop by Category" title and an introduction.
 - `SafeAreaView`, `StyleSheet.create`, and all text inside `Text`.
+
+### Assignment 2: Interactive Home and data-driven categories
+
+- Search is a controlled input: `value` and `onChangeText` are bound to `searchQuery` state.
+- The clear button appears only when the input is not empty. The "Searching for: ..." preview appears only when `trim()` is not empty. Nothing is filtered.
+- `src/data/categories.ts` exports the `Category` type and five campus categories.
+- `CategoryCard` is reusable: it takes a `category` and a typed `onPress` callback, and shows an emoji if the image cannot load.
+- Two-column grid built with `categories.map` and `flexWrap`. Tapping a card shows an alert with its name.
