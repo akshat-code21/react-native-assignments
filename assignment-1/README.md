@@ -16,6 +16,98 @@ npm run typecheck
 npm run lint
 ```
 
+## Navigation flow
+
+```text
+Root Stack (src/app/_layout.tsx)
+ ├─ (tabs)             Home and Explore, native tabs
+ │   └─ Home: categories.map → CategoryCard
+ │        └─ press → router.push('/category/[id]')
+ └─ category/[id]      pushed on top of the tabs, Back returns to Home
+      ├─ useLocalSearchParams → id
+      ├─ categories.find     → the selected category, or "Category not found"
+      ├─ products.filter     → products whose categoryId equals id
+      └─ FlatList            → ProductCard (2 columns), or the empty message
+```
+
+## Folder tree
+
+```text
+src/
+  app/
+    _layout.tsx            root Stack
+    (tabs)/
+      _layout.tsx          tab navigator
+      index.tsx            Home
+      explore.tsx          Explore
+    category/
+      [id].tsx             one screen for every category
+  components/
+    app-tabs.tsx           native tabs (iOS and Android)
+    app-tabs.web.tsx       tab bar for the browser preview only
+    CategoryCard.tsx
+    ProductCard.tsx
+  constants/
+    theme.ts               colours
+  data/
+    categories.ts
+    products.ts
+```
+
+## TypeScript models
+
+```ts
+type Category = { id: string; name: string; image: string };
+
+type Product = {
+  id: string;
+  categoryId: string; // refers to Category.id
+  name: string;
+  price: number; // ₹ is added in the UI
+  quantity: string; // pack size
+  image: string;
+};
+```
+
+Component props: `CategoryCard` takes `category: Category` and `onPress: (category: Category) => void`. `ProductCard` takes `product: Product` and `onAdd: (product: Product) => void`.
+
+## Test scenarios
+
+| # | Steps | Expected result |
+|---|---|---|
+| 1 | Open the app | Header, search and six categories are visible |
+| 2 | Type `pen` | Clear button and "Searching for: pen" appear, categories are not filtered |
+| 3 | Type only spaces | Clear button appears, no preview |
+| 4 | Press ✕ | Input, preview and clear button are cleared |
+| 5 | Switch Home / Explore | Tabs keep working |
+| 6 | Tap each category | Correct title, count and products, two per row |
+| 7 | Press Back | Returns to Home |
+| 8 | Tap ADD on any product | Alert names that product, no cart is created |
+| 9 | Open Club Merch | "Nothing here yet" (valid but empty category) |
+| 10 | Open `/category/999` | "Category not found" (invalid ID), Back returns to Home |
+
+To open an invalid ID on a phone while `npx expo start` is running, replace the address with the one shown in your terminal:
+
+```bash
+npx uri-scheme open "exp://192.168.1.10:8081/--/category/999" --android   # or --ios
+```
+
+In the browser preview, open `http://localhost:8081/category/999`. Alerts appear on iOS and Android only, because React Native Web does not implement `Alert`.
+
+## Screenshots
+
+Captured from the browser preview at phone size.
+
+| Home | Search | Category |
+|---|---|---|
+| ![Home](docs/screenshots/a5-home.png) | ![Search](docs/screenshots/a2-search.png) | ![Products](docs/screenshots/a5-products.png) |
+
+| Empty category | Invalid category | Explore |
+|---|---|---|
+| ![Empty](docs/screenshots/a5-empty.png) | ![Invalid](docs/screenshots/a5-invalid.png) | ![Explore](docs/screenshots/a1-explore.png) |
+
+Screenshots of every milestone are in `docs/screenshots`.
+
 ## Change summary
 
 ### Assignment 1: CampusStore Home
@@ -47,3 +139,11 @@ npm run lint
 - `ProductCard` takes a `product` and a typed `onAdd` callback. It shows the image, name (two lines at most), pack size, ₹ price and an ADD button.
 - The category screen filters products by `categoryId` and renders them with `ScrollView` and `map`.
 - ADD shows an alert naming that product. There is no cart state.
+
+### Assignment 5: Complete browsing experience
+
+- The product list is now a two-column `FlatList` with `keyExtractor`, `numColumns` and `columnWrapperStyle`.
+- `ListHeaderComponent` shows the category name and product count.
+- `ListEmptyComponent` handles a valid category with no products. Club Merch (ID 6) is empty on purpose to show it.
+- An unknown ID still shows the separate "Category not found" view.
+- README now covers navigation flow, folder tree, models, test scenarios and screenshots.

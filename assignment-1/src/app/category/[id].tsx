@@ -1,5 +1,5 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import ProductCard from '@/components/ProductCard';
@@ -22,16 +22,35 @@ export default function CategoryScreen() {
       <Stack.Screen options={{ title: category?.name ?? 'Category' }} />
 
       {category ? (
-        <ScrollView contentContainerStyle={styles.content}>
-          <Text style={styles.heading}>{category.name}</Text>
-          <View style={styles.grid}>
-            {categoryProducts.map((product) => (
-              <View key={product.id} style={styles.gridItem}>
-                <ProductCard product={product} onAdd={handleAdd} />
-              </View>
-            ))}
-          </View>
-        </ScrollView>
+        <FlatList
+          data={categoryProducts}
+          keyExtractor={(item) => item.id}
+          numColumns={2}
+          columnWrapperStyle={styles.row}
+          contentContainerStyle={styles.content}
+          renderItem={({ item }) => (
+            <View style={styles.gridItem}>
+              <ProductCard product={item} onAdd={handleAdd} />
+            </View>
+          )}
+          ListHeaderComponent={
+            <View style={styles.header}>
+              <Text style={styles.heading}>{category.name}</Text>
+              <Text style={styles.count}>
+                {categoryProducts.length} {categoryProducts.length === 1 ? 'product' : 'products'}
+              </Text>
+            </View>
+          }
+          ListEmptyComponent={
+            <View style={styles.message}>
+              <Text style={styles.icon}>📦</Text>
+              <Text style={styles.title}>Nothing here yet</Text>
+              <Text style={styles.text}>
+                {category.name} has no products right now. Please check back soon.
+              </Text>
+            </View>
+          }
+        />
       ) : (
         <View style={styles.message}>
           <Text style={styles.icon}>🧭</Text>
@@ -51,20 +70,26 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.background,
   },
   content: {
+    flexGrow: 1,
     padding: 16,
     paddingBottom: 32,
+  },
+  header: {
+    marginBottom: 16,
   },
   heading: {
     fontSize: 24,
     fontWeight: '700',
     color: Colors.text,
-    marginBottom: 16,
   },
-  grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+  count: {
+    fontSize: 14,
+    color: Colors.textMuted,
+    marginTop: 2,
+  },
+  row: {
     justifyContent: 'space-between',
-    rowGap: 14,
+    marginBottom: 14,
   },
   gridItem: {
     width: '48%',

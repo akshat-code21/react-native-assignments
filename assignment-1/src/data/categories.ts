@@ -30,4 +30,10 @@ export const categories: Category[] = [
     name: 'Room Essentials',
     image: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=400',
   },
+  // Has no products on purpose, so the empty state can be seen in the app.
+  {
+    id: '6',
+    name: 'Club Merch',
+    image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?w=400',
+  },
 ];
