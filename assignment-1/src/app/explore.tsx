@@ -1,39 +1,26 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Colors } from '@/constants/theme';
+import { collections } from '@/data/collections';
 
 export default function ExploreScreen() {
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
-      <View style={styles.header}>
-        <Text style={styles.title}>Explore</Text>
-        <Text style={styles.subtitle}>A quick guide to CampusStore</Text>
-      </View>
+      <Text style={styles.title}>Explore</Text>
 
       <ScrollView
-        style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
         contentInsetAdjustmentBehavior="automatic">
-        <View style={styles.card}>
-          <Text style={styles.cardTitle}>📚 Exam week</Text>
-          <Text style={styles.cardText}>
-            Stock up on notebooks, pens and a calculator before the library gets busy.
-          </Text>
-        </View>
-        <View style={styles.card}>
-          <Text style={styles.cardTitle}>🛏️ Moving into the hostel</Text>
-          <Text style={styles.cardText}>
-            Room essentials such as a pillow, a laundry basket and a wall clock make a new room feel
-            like home.
-          </Text>
-        </View>
-        <View style={styles.card}>
-          <Text style={styles.cardTitle}>💧 Between lectures</Text>
-          <Text style={styles.cardText}>
-            Carry a reusable bottle and a small snack for the long days.
-          </Text>
-        </View>
+        {collections.map((collection) => (
+          <View key={collection.id}>
+            <View style={styles.imageBox}>
+              <Image source={{ uri: collection.image }} style={styles.image} resizeMode="cover" />
+            </View>
+            <Text style={styles.collectionTitle}>{collection.title}</Text>
+            <Text style={styles.collectionText}>{collection.description}</Text>
+          </View>
+        ))}
       </ScrollView>
     </SafeAreaView>
   );
@@ -42,50 +29,45 @@ export default function ExploreScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: Colors.primary,
-  },
-  header: {
-    paddingHorizontal: 20,
-    paddingTop: 12,
-    paddingBottom: 20,
+    backgroundColor: Colors.background,
   },
   title: {
     fontSize: 28,
-    fontWeight: '800',
-    color: Colors.textOnPrimary,
-  },
-  subtitle: {
-    fontSize: 15,
-    color: Colors.textOnPrimaryMuted,
-    marginTop: 2,
-  },
-  scrollView: {
-    flex: 1,
-    backgroundColor: Colors.background,
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
+    lineHeight: 34,
+    fontWeight: '700',
+    letterSpacing: -0.6,
+    color: Colors.text,
+    paddingHorizontal: 16,
+    paddingTop: 8,
+    paddingBottom: 12,
   },
   scrollContent: {
-    padding: 20,
+    paddingHorizontal: 16,
+    paddingTop: 4,
     paddingBottom: 32,
-    gap: 14,
+    gap: 28,
   },
-  card: {
-    backgroundColor: Colors.surface,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 16,
-    padding: 16,
+  imageBox: {
+    width: '100%',
+    aspectRatio: 16 / 10,
+    borderRadius: 12,
+    overflow: 'hidden',
+    backgroundColor: Colors.fill,
   },
-  cardTitle: {
+  image: {
+    width: '100%',
+    height: '100%',
+  },
+  collectionTitle: {
     fontSize: 17,
-    fontWeight: '700',
-    color: Colors.text,
-  },
-  cardText: {
-    fontSize: 15,
     lineHeight: 22,
+    fontWeight: '600',
+    color: Colors.text,
+    marginTop: 10,
+  },
+  collectionText: {
+    fontSize: 14,
+    lineHeight: 20,
     color: Colors.textMuted,
-    marginTop: 6,
   },
 });

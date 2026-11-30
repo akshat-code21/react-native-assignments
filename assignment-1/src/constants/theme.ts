@@ -1,13 +1,9 @@
 // One place for every colour used in CampusStore.
 export const Colors = {
-  primary: '#14532D', // deep campus green
-  primaryLight: '#DCEBDD',
-  accent: '#F4B942', // marigold
-  background: '#F7F3E8', // cream paper
-  surface: '#FFFFFF',
-  border: '#E2DBC8',
-  text: '#1F2A22',
-  textMuted: '#5B655D',
-  textOnPrimary: '#FFFFFF',
-  textOnPrimaryMuted: '#CFE3D3',
+  accent: '#D70F4A', // actions and the selected tab only
+  background: '#FFFFFF',
+  fill: '#F5F5F5', // search field and image placeholders
+  line: '#E8E8E8',
+  text: '#222222',
+  textMuted: '#6A6A6A',
 };

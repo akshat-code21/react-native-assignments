@@ -8,26 +8,26 @@ export const categories: Category[] = [
   {
     id: '1',
     name: 'Stationery',
-    image: 'https://images.unsplash.com/photo-1456735190827-d1262f71b8a3?w=400',
+    image: 'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=600',
   },
   {
     id: '2',
     name: 'Study Gear',
-    image: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400',
+    image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600',
   },
   {
     id: '3',
     name: 'Late-Night Snacks',
-    image: 'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=400',
+    image: 'https://images.unsplash.com/photo-1505686994434-e3cc5abf1330?w=600',
   },
   {
     id: '4',
     name: 'Bottles & Mugs',
-    image: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=400',
+    image: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600',
   },
   {
     id: '5',
     name: 'Room Essentials',
-    image: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=400',
+    image: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600',
   },
 ];
