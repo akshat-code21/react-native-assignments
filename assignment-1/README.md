@@ -21,6 +21,7 @@ npm run lint
 ```text
 Root Stack (src/app/_layout.tsx)
  ├─ (tabs)             Home and Explore, native tabs
+ │   ├─ Explore: collections.map → press → router.push('/category/[id]')
  │   └─ Home: categories.map → CategoryCard
  │        └─ press → router.push('/category/[id]')
  └─ category/[id]      pushed on top of the tabs, Back returns to Home
@@ -51,7 +52,10 @@ src/
     theme.ts               colours
   data/
     categories.ts
+    collections.ts         Explore cards, each linked to a category
     products.ts
+  utils/
+    showCartAlert.ts       the ADD placeholder alert
 ```
 
 ## TypeScript models
@@ -67,6 +71,14 @@ type Product = {
   quantity: string; // pack size
   image: string;
 };
+
+type Collection = {
+  id: string;
+  categoryId: string; // refers to Category.id
+  title: string;
+  description: string;
+  image: string;
+};
 ```
 
 Component props: `CategoryCard` takes `category: Category` and `onPress: (category: Category) => void`. `ProductCard` takes `product: Product` and `onAdd: (product: Product) => void`.
@@ -79,11 +91,11 @@ Component props: `CategoryCard` takes `category: Category` and `onPress: (catego
 | 2 | Type `pen` | Clear button and "Searching for: pen" appear, categories are not filtered |
 | 3 | Type only spaces | Clear button appears, no preview |
 | 4 | Press ✕ | Input, preview and clear button are cleared |
-| 5 | Switch Home / Explore | Tabs keep working |
+| 5 | Switch Home / Explore, tap an Explore card | Tabs keep working, the card opens its category |
 | 6 | Tap each category | Correct title, count and products, two per row |
 | 7 | Press Back | Returns to Home |
 | 8 | Tap ADD on any product | Alert names that product, no cart is created |
-| 9 | Open Club Merch | "Nothing here yet" (valid but empty category) |
+| 9 | Open Club Merch | "No products yet" (valid but empty category) |
 | 10 | Open `/category/999` | "Category not found" (invalid ID), Back returns to Home |
 
 To open an invalid ID on a phone while `npx expo start` is running, replace the address with the one shown in your terminal:
@@ -100,13 +112,13 @@ Captured from the browser preview at phone size.
 
 | Home | Search | Category |
 |---|---|---|
-| ![Home](docs/screenshots/a5-home.png) | ![Search](docs/screenshots/a2-search.png) | ![Products](docs/screenshots/a5-products.png) |
+| ![Home](docs/screenshots/a5-home.png) | ![Search](docs/screenshots/a5-search.png) | ![Products](docs/screenshots/a5-products.png) |
 
 | Empty category | Invalid category | Explore |
 |---|---|---|
-| ![Empty](docs/screenshots/a5-empty.png) | ![Invalid](docs/screenshots/a5-invalid.png) | ![Explore](docs/screenshots/a1-explore.png) |
+| ![Empty](docs/screenshots/a5-empty.png) | ![Invalid](docs/screenshots/a5-invalid.png) | ![Explore](docs/screenshots/a5-explore.png) |
 
-Screenshots of every milestone are in `docs/screenshots`.
+Screenshots of every milestone are in `docs/screenshots`. A1 to A4 show the earlier design.
 
 ## Change summary
 
@@ -122,7 +134,7 @@ Screenshots of every milestone are in `docs/screenshots`.
 - Search is a controlled input: `value` and `onChangeText` are bound to `searchQuery` state.
 - The clear button appears only when the input is not empty. The "Searching for: ..." preview appears only when `trim()` is not empty. Nothing is filtered.
 - `src/data/categories.ts` exports the `Category` type and five campus categories.
-- `CategoryCard` is reusable: it takes a `category` and a typed `onPress` callback, and shows an emoji if the image cannot load.
+- `CategoryCard` is reusable: it takes a `category` and a typed `onPress` callback, and shows a placeholder if the image cannot load.
 - Two-column grid built with `categories.map` and `flexWrap`. Tapping a card shows an alert with its name.
 
 ### Assignment 3: Category navigation
@@ -147,3 +159,5 @@ Screenshots of every milestone are in `docs/screenshots`.
 - `ListEmptyComponent` handles a valid category with no products. Club Merch (ID 6) is empty on purpose to show it.
 - An unknown ID still shows the separate "Category not found" view.
 - README now covers navigation flow, folder tree, models, test scenarios and screenshots.
+- Visual polish: white and neutral palette with one accent colour, line icons in place of emoji, a consistent photo set, and a new app icon.
+- Home also shows an "Under ₹100" row made with `products.filter` and `ProductCard`. Explore shows photo cards that open a category.

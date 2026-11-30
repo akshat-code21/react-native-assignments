@@ -1,21 +1,18 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { Alert, FlatList, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Image, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import ProductCard from '@/components/ProductCard';
 import { Colors } from '@/constants/theme';
 import { categories } from '@/data/categories';
-import { products, type Product } from '@/data/products';
+import { products } from '@/data/products';
+import { showCartAlert } from '@/utils/showCartAlert';
 
 export default function CategoryScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
 
   const category = categories.find((item) => item.id === id);
   const categoryProducts = products.filter((product) => product.categoryId === id);
-
-  const handleAdd = (product: Product) => {
-    Alert.alert('Cart coming soon', `${product.name} cannot be added yet. Cart is coming soon!`);
-  };
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['bottom', 'left', 'right']}>
@@ -30,7 +27,7 @@ export default function CategoryScreen() {
           contentContainerStyle={styles.content}
           renderItem={({ item }) => (
             <View style={styles.gridItem}>
-              <ProductCard product={item} onAdd={handleAdd} />
+              <ProductCard product={item} onAdd={showCartAlert} />
             </View>
           )}
           ListHeaderComponent={
@@ -43,20 +40,20 @@ export default function CategoryScreen() {
           }
           ListEmptyComponent={
             <View style={styles.message}>
-              <Text style={styles.icon}>📦</Text>
-              <Text style={styles.title}>Nothing here yet</Text>
+              <Image source={require('@/assets/icons/box.png')} style={styles.icon} />
+              <Text style={styles.title}>No products yet</Text>
               <Text style={styles.text}>
-                {category.name} has no products right now. Please check back soon.
+                {category.name} products will be listed here when they arrive.
               </Text>
             </View>
           }
         />
       ) : (
         <View style={styles.message}>
-          <Text style={styles.icon}>🧭</Text>
+          <Image source={require('@/assets/icons/compass.png')} style={styles.icon} />
           <Text style={styles.title}>Category not found</Text>
           <Text style={styles.text}>
-            We could not find this category. Go back and choose one from Home.
+            This link does not match any category. Go back to Home to pick another one.
           </Text>
         </View>
       )}
@@ -71,7 +68,8 @@ const styles = StyleSheet.create({
   },
   content: {
     flexGrow: 1,
-    padding: 16,
+    paddingHorizontal: 16,
+    paddingTop: 8,
     paddingBottom: 32,
   },
   header: {
@@ -79,17 +77,19 @@ const styles = StyleSheet.create({
   },
   heading: {
     fontSize: 24,
+    lineHeight: 30,
     fontWeight: '700',
+    letterSpacing: -0.5,
     color: Colors.text,
   },
   count: {
     fontSize: 14,
+    lineHeight: 20,
     color: Colors.textMuted,
-    marginTop: 2,
   },
   row: {
     justifyContent: 'space-between',
-    marginBottom: 14,
+    marginBottom: 24,
   },
   gridItem: {
     width: '48%',
@@ -98,23 +98,26 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 24,
+    padding: 32,
   },
   icon: {
-    fontSize: 44,
-    marginBottom: 12,
+    width: 40,
+    height: 40,
+    tintColor: Colors.textMuted,
+    marginBottom: 16,
   },
   title: {
-    fontSize: 24,
-    fontWeight: '700',
+    fontSize: 18,
+    lineHeight: 24,
+    fontWeight: '600',
     color: Colors.text,
     textAlign: 'center',
   },
   text: {
-    fontSize: 15,
-    lineHeight: 22,
+    fontSize: 14,
+    lineHeight: 20,
     color: Colors.textMuted,
     textAlign: 'center',
-    marginTop: 6,
+    marginTop: 4,
   },
 });
