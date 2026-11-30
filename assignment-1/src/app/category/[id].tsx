@@ -1,5 +1,5 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Colors } from '@/constants/theme';
@@ -16,15 +16,16 @@ export default function CategoryScreen() {
 
       {category ? (
         <View style={styles.message}>
+          <Image source={require('@/assets/icons/box.png')} style={styles.icon} />
           <Text style={styles.title}>{category.name}</Text>
           <Text style={styles.text}>Products coming next</Text>
         </View>
       ) : (
         <View style={styles.message}>
-          <Text style={styles.icon}>🧭</Text>
+          <Image source={require('@/assets/icons/compass.png')} style={styles.icon} />
           <Text style={styles.title}>Category not found</Text>
           <Text style={styles.text}>
-            We could not find this category. Go back and choose one from Home.
+            This link does not match any category. Go back to Home to pick another one.
           </Text>
         </View>
       )}
@@ -41,23 +42,26 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 24,
+    padding: 32,
   },
   icon: {
-    fontSize: 44,
-    marginBottom: 12,
+    width: 40,
+    height: 40,
+    tintColor: Colors.textMuted,
+    marginBottom: 16,
   },
   title: {
-    fontSize: 24,
-    fontWeight: '700',
+    fontSize: 18,
+    lineHeight: 24,
+    fontWeight: '600',
     color: Colors.text,
     textAlign: 'center',
   },
   text: {
-    fontSize: 15,
-    lineHeight: 22,
+    fontSize: 14,
+    lineHeight: 20,
     color: Colors.textMuted,
     textAlign: 'center',
-    marginTop: 6,
+    marginTop: 4,
   },
 });
