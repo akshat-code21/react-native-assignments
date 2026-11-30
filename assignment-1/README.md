@@ -32,3 +32,11 @@ npm run lint
 - `src/data/categories.ts` exports the `Category` type and five campus categories.
 - `CategoryCard` is reusable: it takes a `category` and a typed `onPress` callback, and shows an emoji if the image cannot load.
 - Two-column grid built with `categories.map` and `flexWrap`. Tapping a card shows an alert with its name.
+
+### Assignment 3: Category navigation
+
+- Root `Stack` in `src/app/_layout.tsx`. The Home and Explore tabs moved into `src/app/(tabs)/`.
+- One dynamic screen, `src/app/category/[id].tsx`, serves every category.
+- The A2 alert is replaced by `router.push({ pathname: '/category/[id]', params: { id } })`.
+- The screen finds its category by ID and sets the header title with `category?.name ?? 'Category'`.
+- An unknown ID such as `/category/999` shows "Category not found". Back returns to Home.
