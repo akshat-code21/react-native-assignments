@@ -15,13 +15,13 @@ export default function CategoryCard({ category, onPress }: CategoryCardProps) {
 
   return (
     <Pressable
-      style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
+      style={({ pressed }) => pressed && styles.pressed}
       onPress={() => onPress(category)}
       accessibilityRole="button"
       accessibilityLabel={`Browse ${category.name}`}>
       <View style={styles.imageBox}>
         {imageFailed ? (
-          <Text style={styles.fallback}>🎒</Text>
+          <Image source={require('@/assets/icons/box.png')} style={styles.fallback} />
         ) : (
           <Image
             source={{ uri: category.image }}
@@ -39,21 +39,15 @@ export default function CategoryCard({ category, onPress }: CategoryCardProps) {
 }
 
 const styles = StyleSheet.create({
-  card: {
-    flex: 1,
-    backgroundColor: Colors.surface,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 18,
-    overflow: 'hidden',
-  },
-  cardPressed: {
-    opacity: 0.7,
+  pressed: {
+    opacity: 0.6,
   },
   imageBox: {
     width: '100%',
     aspectRatio: 4 / 3,
-    backgroundColor: Colors.primaryLight,
+    borderRadius: 12,
+    overflow: 'hidden',
+    backgroundColor: Colors.fill,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -62,12 +56,15 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   fallback: {
-    fontSize: 40,
+    width: 32,
+    height: 32,
+    tintColor: Colors.textMuted,
   },
   name: {
     fontSize: 15,
-    fontWeight: '700',
+    lineHeight: 20,
+    fontWeight: '600',
     color: Colors.text,
-    padding: 12,
+    marginTop: 8,
   },
 });

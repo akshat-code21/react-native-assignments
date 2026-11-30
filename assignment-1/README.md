@@ -24,14 +24,16 @@ npm run lint
 - Search `TextInput` with a placeholder (uncontrolled in this milestone).
 - `ScrollView` with the "Shop by Category" title and an introduction.
 - `SafeAreaView`, `StyleSheet.create`, and all text inside `Text`.
+- White and neutral design with one accent colour, line icons and a custom app icon.
 
 ### Assignment 2: Interactive Home and data-driven categories
 
 - Search is a controlled input: `value` and `onChangeText` are bound to `searchQuery` state.
 - The clear button appears only when the input is not empty. The "Searching for: ..." preview appears only when `trim()` is not empty. Nothing is filtered.
 - `src/data/categories.ts` exports the `Category` type and five campus categories.
-- `CategoryCard` is reusable: it takes a `category` and a typed `onPress` callback, and shows an emoji if the image cannot load.
+- `CategoryCard` is reusable: it takes a `category` and a typed `onPress` callback, and shows a placeholder if the image cannot load.
 - Two-column grid built with `categories.map` and `flexWrap`. Tapping a card shows an alert with its name.
+- Explore shows photo cards built with `collections.map`.
 
 ### Assignment 3: Category navigation
 
@@ -40,6 +42,7 @@ npm run lint
 - The A2 alert is replaced by `router.push({ pathname: '/category/[id]', params: { id } })`.
 - The screen finds its category by ID and sets the header title with `category?.name ?? 'Category'`.
 - An unknown ID such as `/category/999` shows "Category not found". Back returns to Home.
+- Explore cards open their category with the same dynamic route.
 
 ### Assignment 4: Product data and reusable cards
 

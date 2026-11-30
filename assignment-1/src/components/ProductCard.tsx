@@ -14,12 +14,14 @@ export default function ProductCard({ product, onAdd }: ProductCardProps) {
   const [imageFailed, setImageFailed] = useState(false);
 
   return (
-    <View style={styles.card}>
+    <View>
       <View style={styles.imageBox}>
         {imageFailed ? (
-          <Text style={styles.fallback} accessibilityLabel={`${product.name} image unavailable`}>
-            🎒
-          </Text>
+          <Image
+            source={require('@/assets/icons/box.png')}
+            style={styles.fallback}
+            accessibilityLabel={`${product.name}, image unavailable`}
+          />
         ) : (
           <Image
             source={{ uri: product.image }}
@@ -29,42 +31,33 @@ export default function ProductCard({ product, onAdd }: ProductCardProps) {
             onError={() => setImageFailed(true)}
           />
         )}
+
+        <Pressable
+          style={({ pressed }) => [styles.addButton, pressed && styles.addButtonPressed]}
+          onPress={() => onAdd(product)}
+          hitSlop={8}
+          accessibilityRole="button"
+          accessibilityLabel={`Add ${product.name}`}>
+          <Text style={styles.addText}>ADD</Text>
+        </Pressable>
       </View>
 
-      <View style={styles.details}>
-        <Text style={styles.name} numberOfLines={2}>
-          {product.name}
-        </Text>
-        <Text style={styles.quantity}>{product.quantity}</Text>
-
-        <View style={styles.priceRow}>
-          <Text style={styles.price}>₹{product.price}</Text>
-          <Pressable
-            style={({ pressed }) => [styles.addButton, pressed && styles.addButtonPressed]}
-            onPress={() => onAdd(product)}
-            accessibilityRole="button"
-            accessibilityLabel={`Add ${product.name}`}>
-            <Text style={styles.addText}>ADD</Text>
-          </Pressable>
-        </View>
-      </View>
+      <Text style={styles.price}>₹{product.price.toLocaleString('en-IN')}</Text>
+      <Text style={styles.name} numberOfLines={2}>
+        {product.name}
+      </Text>
+      <Text style={styles.quantity}>{product.quantity}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  card: {
-    flex: 1,
-    backgroundColor: Colors.surface,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 18,
-    overflow: 'hidden',
-  },
   imageBox: {
     width: '100%',
     aspectRatio: 1,
-    backgroundColor: Colors.primaryLight,
+    borderRadius: 12,
+    overflow: 'hidden',
+    backgroundColor: Colors.fill,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -73,50 +66,48 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   fallback: {
-    fontSize: 40,
-  },
-  details: {
-    flex: 1,
-    padding: 12,
-  },
-  name: {
-    fontSize: 15,
-    lineHeight: 20,
-    minHeight: 40, // room for two lines, so cards in a row line up
-    fontWeight: '600',
-    color: Colors.text,
-  },
-  quantity: {
-    fontSize: 13,
-    color: Colors.textMuted,
-    marginTop: 4,
-  },
-  priceRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 6,
-    marginTop: 10,
-  },
-  price: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: Colors.text,
+    width: 32,
+    height: 32,
+    tintColor: Colors.textMuted,
   },
   addButton: {
-    minHeight: 40,
-    justifyContent: 'center',
+    position: 'absolute',
+    right: 8,
+    bottom: 8,
+    height: 34,
     paddingHorizontal: 16,
-    borderRadius: 20,
-    backgroundColor: Colors.accent,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: Colors.accent,
+    backgroundColor: Colors.background,
   },
   addButtonPressed: {
-    opacity: 0.7,
+    backgroundColor: Colors.fill,
   },
   addText: {
     fontSize: 13,
-    fontWeight: '800',
+    fontWeight: '700',
+    color: Colors.accent,
+  },
+  price: {
+    fontSize: 16,
+    lineHeight: 22,
+    fontWeight: '700',
     color: Colors.text,
+    marginTop: 8,
+  },
+  name: {
+    fontSize: 14,
+    lineHeight: 19,
+    color: Colors.text,
+    marginTop: 2,
+  },
+  quantity: {
+    fontSize: 13,
+    lineHeight: 18,
+    color: Colors.textMuted,
+    marginTop: 2,
   },
 });

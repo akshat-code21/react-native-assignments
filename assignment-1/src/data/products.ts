@@ -23,12 +23,12 @@ export const products: Product[] = [
     name: 'Ballpoint Pen',
     price: 40,
     quantity: '1 piece',
-    image: 'https://images.unsplash.com/photo-1585336261022-680e295ce3fe?w=400',
+    image: 'https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?w=400',
   },
   {
     id: 'p3',
     categoryId: '1',
-    name: 'Colour Pencils for Diagrams',
+    name: 'Colour Pencils',
     price: 120,
     quantity: 'Pack of 12',
     image: 'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=400',
@@ -41,7 +41,7 @@ export const products: Product[] = [
     name: 'Wireless Headphones',
     price: 1499,
     quantity: '1 piece',
-    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400',
+    image: 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=400',
   },
   {
     id: 'p5',
@@ -62,7 +62,7 @@ export const products: Product[] = [
   {
     id: 'p7',
     categoryId: '2',
-    name: 'Everyday Campus Backpack',
+    name: 'Campus Backpack',
     price: 1199,
     quantity: '20 L',
     image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400',
@@ -80,10 +80,10 @@ export const products: Product[] = [
   {
     id: 'p9',
     categoryId: '3',
-    name: 'Roasted Almonds',
+    name: 'Assorted Chocolates',
     price: 180,
-    quantity: '200 g',
-    image: 'https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=400',
+    quantity: 'Box of 12',
+    image: 'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=400',
   },
   {
     id: 'p10',
@@ -91,7 +91,7 @@ export const products: Product[] = [
     name: 'Salted Popcorn',
     price: 45,
     quantity: '80 g',
-    image: 'https://images.unsplash.com/photo-1578849278619-e73505e9610f?w=400',
+    image: 'https://images.unsplash.com/photo-1505686994434-e3cc5abf1330?w=400',
   },
 
   // Bottles & Mugs
@@ -116,10 +116,10 @@ export const products: Product[] = [
   {
     id: 'p13',
     categoryId: '5',
-    name: 'Soft Sleeping Pillow',
+    name: 'Cotton Cushion',
     price: 399,
     quantity: '1 piece',
-    image: 'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=400',
+    image: 'https://images.unsplash.com/photo-1629949009765-40fc74c9ec21?w=400',
   },
   {
     id: 'p14',
@@ -140,7 +140,7 @@ export const products: Product[] = [
   {
     id: 'p16',
     categoryId: '5',
-    name: 'Desk Succulent Plant',
+    name: 'Desk Succulent',
     price: 149,
     quantity: '1 pot',
     image: 'https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=400',
