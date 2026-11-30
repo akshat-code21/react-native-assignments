@@ -40,3 +40,10 @@ npm run lint
 - The A2 alert is replaced by `router.push({ pathname: '/category/[id]', params: { id } })`.
 - The screen finds its category by ID and sets the header title with `category?.name ?? 'Category'`.
 - An unknown ID such as `/category/999` shows "Category not found". Back returns to Home.
+
+### Assignment 4: Product data and reusable cards
+
+- `src/data/products.ts` exports the `Product` type and 16 products across five categories. Every `categoryId` matches a real category.
+- `ProductCard` takes a `product` and a typed `onAdd` callback. It shows the image, name (two lines at most), pack size, ₹ price and an ADD button.
+- The category screen filters products by `categoryId` and renders them with `ScrollView` and `map`.
+- ADD shows an alert naming that product. There is no cart state.
